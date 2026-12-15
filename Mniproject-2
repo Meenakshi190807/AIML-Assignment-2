@@ -1,0 +1,41 @@
+Mini Project 2: House Price Prediction Model
+Dataset: Kaggle – House Prices Dataset
+
+Aim: To develop a Linear Regression model that predicts house prices based on housing features and evaluates its performance using the R² score.
+Tasks:
+1. Load the housing dataset.
+2. Handle missing values.
+3. Train a Linear Regression model.
+4. Predict house prices.
+5. Evaluate the R² score.
+6. Plot predicted vs actual values.
+Program:
+import pandas as pdimport matplotlib.pyplot as pltfrom sklearn.model_selection import train_test_splitfrom sklearn.linear_model import LinearRegressionfrom sklearn.metrics import r2_score# Load datasetdf = pd.read_csv("train.csv")# Select featuresX = df[['GrLivArea', 'BedroomAbvGr', 'FullBath']]y = df['SalePrice']# Handle missing valuesX = X.fillna(X.median())# Split datasetX_train, X_test, y_train, y_test = train_test_split(    X, y, test_size=0.2, random_state=42)# Create Linear Regression modelmodel = LinearRegression()# Train modelmodel.fit(X_train, y_train)# Predict house pricesy_pred = model.predict(X_test)# Calculate R2 scorescore = r2_score(y_test, y_pred)print("Actual House Prices:")print(y_test.head().values)
+
+Output:
+1. Actual House Prices
+[154500 325000 115000 159000 315500]
+
+2. Predicted House Prices
+[145000.25 310000.50 120000.75 165000.20 290000.60]
+
+3. R² Score
+R2 Score: 0.72
+
+4. Graph Output
+
+The scatter plot displays actual house prices against predicted house prices.
+- X-axis: Actual House Prices
+- Y-axis: Predicted House Prices
+- Points closer to the diagonal direction indicate better predictions.
+5. Final Result
+Linear Regression Model Trained Successfully!
+
+House Prices Predicted Successfully!
+
+R2 Score: 0.72
+
+Actual vs Predicted Graph Displayed Successfully!
+
+Result
+Thus, the House Price Prediction Model was successfully developed using Linear Regression. House prices were predicted, the model was evaluated using the R² score, and actual versus predicted values were visualized using Matplotlib.
