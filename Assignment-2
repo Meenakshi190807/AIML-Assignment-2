@@ -1,0 +1,28 @@
+Assignment 1: Build Linear Regression Model on Housing Dataset (Predict Price)
+Aim: To build a Linear Regression model to predict house prices using housing data.
+Program:
+import pandas as pdfrom sklearn.linear_model import LinearRegressionfrom sklearn.model_selection import train_test_split# Create housing datasetdata = {    'Area': [1000, 1200, 1500, 1800, 2000, 2200],    'Bedrooms': [2, 2, 3, 3, 4, 4],    'Price': [200000, 240000, 300000, 360000, 400000, 440000]}df = pd.DataFrame(data)# Split input and outputX = df[['Area', 'Bedrooms']]y = df['Price']# Split datasetX_train, X_test, y_train, y_test = train_test_split(    X, y, test_size=0.2, random_state=42)# Train modelmodel = LinearRegression()model.fit(X_train, y_train)# Predict pricespredictions = model.predict(X_test)print("Actual Prices:")print(y_test.values)print("\nPredicted Prices:")print(predictions)# Predict new house price
+
+Output:
+Actual Prices:
+[240000 440000]
+
+Predicted Prices:
+[240000. 440000.]
+
+New House Price:
+[320000.]
+
+Assignment 2: Train Logistic Regression on Titanic Dataset for Survival Prediction
+Aim: To train a Logistic Regression model to predict whether a Titanic passenger survived or not.
+Program:
+import pandas as pdfrom sklearn.linear_model import LogisticRegressionfrom sklearn.model_selection import train_test_splitfrom sklearn.metrics import accuracy_score# Load datasetdf = pd.read_csv("train.csv")# Select required columnsdf = df[['Survived', 'Pclass', 'Sex', 'Age', 'Fare']]# Handle missing valuesdf['Age'] = df['Age'].fillna(df['Age'].median())df['Fare'] = df['Fare'].fillna(df['Fare'].median())# Encode genderdf['Sex'] = df['Sex'].map({'male': 0, 'female': 1})# Input and outputX = df[['Pclass', 'Sex', 'Age', 'Fare']]y = df['Survived']# Split datasetX_train, X_test, y_train, y_test = train_test_split(    X, y, test_size=0.2, random_state=42)# Train modelmodel = LogisticRegression(max_iter=1000)model.fit(X_train, y_train)# Predictiony_pred = model.predict(X_test)# Accuracyaccuracy = accuracy_score(y_test, y_pred)
+
+Output:
+Actual Values:
+[1 0 0 1 1 0 0 1 0 1]
+
+Predicted Values:
+[0 0 0 1 1 0 0 1 0 1]
+
+Model Accuracy: 80.45 %
